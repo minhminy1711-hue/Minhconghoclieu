@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Học tập Cầu lông 10</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --highlight-yellow: #ffcc00;
+            --white: #ffffff;
+            --nature-green: #28a745;
+            --bg-gradient: linear-gradient(135deg, #0056b3, #003366);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--bg-gradient);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container { width: 95%; max-width: 500px; margin: 20px auto; }
+
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-top: 8px solid var(--highlight-yellow);
+            text-align: center;
+        }
+
+        #lesson-menu { display: none; text-align: left; }
+
+        /* TIÊU ĐỀ CHÍNH THEO YÊU CẦU */
+        .main-title {
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border-bottom: 2px solid var(--highlight-yellow);
+            padding-bottom: 10px;
+        }
+        
+        /* CHỦ ĐỀ DINH DƯỠNG & TỰ NHIÊN */
+        .section-nutrition {
+            background: #f0fff4;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid var(--nature-green);
+            margin-bottom: 20px;
+        }
+
+        .section-nutrition h3 {
+            color: var(--nature-green);
+            margin: 0 0 10px 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .chu-de {
+            background: #eef5ff;
+            padding: 10px 15px;
+            border-left: 5px solid var(--primary-blue);
+            font-weight: bold;
+            margin-top: 20px;
+            color: #003366;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .bai-hoc {
+            background: white;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .bai-hoc:hover {
+            transform: translateX(5px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .icon-play {
+            width: 25px; height: 25px;
+            background: var(--highlight-yellow);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            margin-right: 12px; font-size: 10px; flex-shrink: 0;
+        }
+
+        input, select, button {
+            width: 100%; padding: 12px; margin-bottom: 15px;
+            border-radius: 10px; border: 2px solid #ddd; box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button { background: var(--primary-blue); color: white; font-weight: bold; border: none; cursor: pointer; }
+
+        .user-info {
+            background: rgba(255,255,255,0.2);
+            color: white; padding: 10px; border-radius: 10px;
+            margin-bottom: 15px; font-size: 14px; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="login-screen" class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2906/2906801.png" width="60" alt="Badminton">
+        <h2>ĐĂNG NHẬP</h2>
+        <form id="loginForm">
+            <input type="text" id="studentName" placeholder="Họ và Tên của em" required>
+            <select id="studentClass" required>
+                <option value="">-- Chọn Lớp --</option>
+                <script>
+                    for(let i=1; i<=5; i++) document.write(`<option value="10D${i}">Lớp 10D${i}</option>`);
+                </script>
+            </select>
+            <input type="password" id="password" placeholder="Mật khẩu (caulong2026)" required>
+            <button type="submit">VÀO HỌC NGAY</button>
+        </form>
+    </div>
+
+    <div id="lesson-menu">
+        <div class="user-info" id="welcome-msg"></div>
+        <div class="card">
+            
+            <div class="main-title">Chủ đề môn cầu lông</div>
+
+            <div class="section-nutrition">
+                <h3>Chủ đề: Sử dụng các yếu tố tự nhiên và dinh dưỡng để rèn luyện sức khỏe và phát triển thể chất</h3>
+                <a href="javascript:void(0)" class="bai-hoc" onclick="go('dinh-duong', 'Dinh dưỡng & Sức khỏe', 0)" style="border-color: var(--nature-green);">
+                    <div class="icon-play" style="background: var(--nature-green); color: white;">✚</div> Bài học về Dinh dưỡng
+                </a>
+            </div>
+
+            <div class="chu-de">Chủ đề 1: Lịch sử ra đời và phát triển môn Cầu lông. Kĩ thuật di chuyển. Kĩ thuật đánh cầu thấp tay.</div>
+            <a href="javascript:void(0)" class="bai-hoc" onclick="go('cd1-b1', 'Lịch sử & Di chuyển', 1)">
+                <div class="icon-play">▶</div> Bài 1: Lịch sử ra đời và phát triển môn cầu lông. Kĩ thuật di chuyển
+            </a>
+            <a href="javascript:void(0)" class="bai-hoc" onclick="go('cd1-b2', 'Kĩ thuật đánh cầu thấp tay', 1)">
+                <div class="icon-play">▶</div> Bài 2: Kĩ thuật đánh cầu thấp tay
+            </a>
+
+            <div class="chu-de">Chủ đề 2: Kĩ thuật giao cầu và kĩ thuật đánh cầu cao tay.</div>
+            <a href="javascript:void(0)" class="bai-hoc" onclick="go('cd2-b1', 'Kĩ thuật giao cầu', 2)">
+                <div class="icon-play">▶</div> Bài 1: Kĩ thuật giao cầu
+            </a>
+            <a href="javascript:void(0)" class="bai-hoc" onclick="go('cd2-b2', 'Kĩ thuật đánh cầu cao thuận tay', 2)">
+                <div class="icon-play">▶</div> Bài 2: Kĩ thuật đánh cầu cao thuận tay
+            </a>
+            <a href="javascript:void(0)" class="bai-hoc" onclick="go('cd2-b3', 'Kĩ thuật đánh cầu cao trái tay', 2)">
+                <div class="icon-play">▶</div> Bài 3: Kĩ thuật đánh cầu cao trái tay
+            </a>
+            <a href="javascript:void(0)" class="bai-hoc" onclick="go('cd2-b4', 'Kĩ thuật đánh cầu cao xa', 2)">
+                <div class="icon-play">▶</div> Bài 4: Kĩ thuật đánh cầu cao xa
+            </a>
+
+            <div class="chu-de">Chủ đề 3: Kĩ thuật đập cầu và phối hợp một số kĩ thuật cơ bản</div>
+            <a href="javascript:void(0)" class="bai-hoc" onclick="go('cd3-b1', 'Kĩ thuật đập cầu', 3)">
+                <div class="icon-play">▶</div> Bài 1: Kĩ thuật đập cầu
+            </a>
+            <a href="javascript:void(0)" class="bai-hoc" onclick="go('cd3-b2', 'Phối hợp kĩ thuật & Thi đấu', 3)">
+                <div class="icon-play">▶</div> Bài 2: Phối hợp một số kỹ thuật cơ bản và thi đấu
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const loginForm = document.getElementById('loginForm');
+
+    // Kiểm tra đăng nhập cũ
+    window.onload = function() {
+        const savedName = sessionStorage.getItem('name');
+        const savedClass = sessionStorage.getItem('class');
+        if (savedName && savedClass) { hienThiMenu(savedName, savedClass); }
+    };
+
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('studentName').value;
+        const sClass = document.getElementById('studentClass').value;
+        const pass = document.getElementById('password').value;
+
+        if (pass === "caulong2026") {
+            sessionStorage.setItem('name', name);
+            sessionStorage.setItem('class', sClass);
+            hienThiMenu(name, sClass);
+        } else { alert("Mật khẩu không đúng!"); }
+    });
+
+    function hienThiMenu(name, sClass) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('lesson-menu').style.display = 'block';
+        document.getElementById('welcome-msg').innerText = `Chào em: ${name} - Lớp: ${sClass}`;
+    }
+
+    function go(fileName, lessonTitle, topicId) {
+        sessionStorage.setItem('currentLesson', lessonTitle);
+        sessionStorage.setItem('currentTopic', topicId);
+        window.location.href = fileName + ".html";
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1: Kỹ thuật đánh cầu thấp tay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --highlight-yellow: #ffcc00;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding-bottom: 50px;
+        }
+
+        /* Thanh tiêu đề cố định */
+        .header {
+            background: var(--primary-blue);
+            color: white;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .content-container {
+            width: 92%;
+            max-width: 600px;
+            margin: 20px auto;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 { color: var(--primary-blue); border-left: 5px solid var(--highlight-yellow); padding-left: 10px; }
+
+        /* 1. Hình ảnh & Nội dung */
+        .lesson-img { width: 100%; border-radius: 10px; margin: 15px 0; }
+        .text-content { line-height: 1.6; color: #333; text-align: justify; }
+
+        /* 2. Video */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* Tỉ lệ 16:9 */
+            height: 0;
+            margin: 20px 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 10px;
+        }
+
+        /* 3. Sơ đồ tư duy */
+        .mindmap-box {
+            background: #fffbe6;
+            border: 2px dashed var(--highlight-yellow);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* Nút Hoàn thành */
+        .btn-finish {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #1e7e34;
+        }
+
+        .btn-finish:active { transform: translateY(3px); box-shadow: 0 2px 0 #1e7e34; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div id="student-tag" style="font-size: 12px; opacity: 0.9;"></div>
+    <b id="lesson-title">Chủ đề 1: Bài 2: Kỹ thuật đánh cầu thấp tay</b>
+</div>
+
+<div class="content-container">
+    <h2>1. Nguồn gốc & Hình ảnh</h2>
+    <div class="text-content">
+        Môn Cầu lông có nguồn gốc từ trò chơi <i>Poona</i> ở Ấn Độ, sau đó được các sĩ quan quân đội Anh đưa về nước vào khoảng năm 1870...
+    </div>
+    <img src="https://vcdn1-thethao.vnecdn.net/2021/07/28/badminton-1627443322-3836-1627443335.jpg" class="lesson-img" alt="Hình ảnh cầu lông">
+
+    <h2>2. Video kỹ thuật / Lịch sử</h2>
+    <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/S_mU_SInC_8" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <h2>3. Tóm tắt kiến thức (Sơ đồ)</h2>
+    <div class="mindmap-box">
+        <img src="https://cdn.pixabay.com/photo/2016/06/15/15/25/mind-map-1459214_1280.png" class="lesson-img" alt="Sơ đồ tư duy">
+        <p style="font-size: 14px; font-style: italic;">(Học sinh ghi nhớ các mốc thời gian: 1873, 1934, 1992 qua sơ đồ trên)</p>
+    </div>
+<div class="quiz-section" style="margin-top: 20px; text-align: center;">
+    <h3>BÀI KIỂM TRA TRẮC NGHIỆM - BÀI 1</h3>
+    <p>Sau khi xem học liệu, em hãy hoàn thành bài tập dưới đây:</p>
+    
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd41n6vgk3sURBHmeinCODim1fcNH0m-u_8e-dFFVSHHtfbiw/viewform?usp=dialog/d/e/YOUR_FORM_ID/viewform?embedded=true" 
+            width="100%" 
+            height="800" 
+            frameborder="0" 
+            marginheight="0" 
+            marginwidth="0">
+            Đang tải biểu mẫu...
+    </iframe>
+</div>
+    <button class="btn-finish" onclick="guiDuLieu()">HOÀN THÀNH BÀI HỌC</button>
+</div>
+
+<script>
+    // 1. LẤY THÔNG TIN HỌC SINH TỪ FILE INDEX
+    const name = sessionStorage.getItem('name') || "Khách";
+    const sClass = sessionStorage.getItem('class') || "Không rõ";
+    const lesson = "Chủ đề 1: Bài 2: Kỹ thuật đánh cầu thấp tay";
+    
+    document.getElementById('student-tag').innerText = `Học sinh: ${name} - Lớp: ${sClass}`;
+
+    // 2. BỘ ĐẾM THỜI GIAN
+    const startTime = Date.now();
+
+    // 3. HÀM GỬI DỮ LIỆU VỀ GOOGLE SHEETS
+    function guiDuLieu() {
+        const endTime = Date.now();
+        const durationSeconds = Math.round((endTime - startTime) / 1000);
+        
+        // CHỖ NÀY: Thay link Web App của bạn từ Google Apps Script
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwGhkX3_LhF2eoy4PZskBhZI3dU4cTjTmKz4a38H13EVJytPqjketDVZv2ifZ1arC53vg/exec';
+
+        const data = new FormData();
+        data.append('hoTen', name);
+        data.append('lop', sClass);
+        data.append('baiHoc', lesson);
+        data.append('thoiGian', durationSeconds + " giây");
+
+        // Hiệu ứng đang gửi
+        const btn = document.querySelector('.btn-finish');
+        btn.innerText = "ĐANG GỬI KẾT QUẢ...";
+        btn.disabled = true;
+
+        fetch(scriptURL, { method: 'POST', body: data})
+        .then(response => {
+            alert(`Chúc mừng ${name}! Em đã hoàn thành bài học trong ${durationSeconds} giây.`);
+            window.location.href = "index.html"; // Quay lại danh mục
+        })
+        .catch(error => {
+            console.error('Lỗi!', error.message);
+            alert("Có lỗi khi gửi dữ liệu, nhưng bài học của em đã ghi nhận!");
+        });
+    }
+</script>
+
+</body>
+</html>
